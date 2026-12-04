@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLENDSMITH — forge two words into one</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="masthead">
+    <h1>BLENDSMITH</h1>
+    <p class="tagline">Two words walk into the forge. One word walks out.</p>
+  </header>
+
+  <!-- ============ START: title + how to play ============ -->
+  <section id="screen-start" class="screen">
+    <div class="panel howto">
+      <h2>How to play</h2>
+      <p><strong>The twist:</strong> every round hands you two ordinary words — say
+      <b>SMOKE</b> and <b>FOG</b> — and you must forge the real English word they
+      melt into: <b>SMOG</b>. These fused words are called <i>portmanteaus</i>,
+      and the forge holds 72 of them, from brunch to turducken.</p>
+      <ol>
+        <li><b>Read the clue</b> — it tells you what the fused word means.</li>
+        <li><b>Type the blend</b> (or click the letter tiles) into the crucible.</li>
+        <li><b>Press FUSE</b> (or Enter). A true blend scores 100 points plus a
+        speed bonus and a streak bonus; a wrong forge cools the metal −15s and
+        lights a spark clue.</li>
+        <li><b>8 rounds, 45 seconds each, 3 sparks.</b> Time out or skip a round
+        and a spark goes out. Forge all 8 to become Grand Master of the Forge.</li>
+      </ol>
+      <p class="controls"><b>Controls:</b> type letters · Enter = fuse ·
+      Backspace = erase · H = hint (−25 pts) · S = skip a round (costs a spark) ·
+      mouse: click tiles and buttons.</p>
+      <p id="start-blend-count" class="blend-count"></p>
+      <button id="btn-start" class="big-btn" type="button">Light the forge</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY: the forge ============ -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="hud">
+      <span id="hud-round"></span>
+      <span id="hud-score"></span>
+      <span id="hud-streak"></span>
+      <span id="hud-sparks"></span>
+    </div>
+    <div class="timer"><div id="timer-bar"></div><span id="timer-text"></span></div>
+
+    <div id="source-words" class="source-words" aria-label="source words"></div>
+    <p id="blend-clue" class="clue"></p>
+
+    <div class="crucible-wrap">
+      <div class="crucible-label">THE CRUCIBLE — your forged word</div>
+      <div id="crucible" class="crucible"></div>
+      <div id="crucible-hint" class="crucible-hint"></div>
+    </div>
+
+    <p id="feedback" class="feedback info"></p>
+
+    <div class="actions">
+      <button id="btn-fuse" class="big-btn" type="button">FUSE ⏎</button>
+      <button id="btn-erase" type="button">⌫ Erase</button>
+      <button id="btn-hint" type="button">Hint (H) −25</button>
+      <button id="btn-skip" type="button">Skip (S) −1 spark</button>
+    </div>
+  </section>
+
+  <!-- ============ END: score + rank ============ -->
+  <section id="screen-end" class="screen" hidden>
+    <div class="panel">
+      <h2>The forge cools…</h2>
+      <p class="end-score-line">Score: <span id="end-score">0</span></p>
+      <p class="end-rank-line">Rank: <span id="end-rank"></span></p>
+      <p id="end-found" class="end-found"></p>
+      <ol id="end-list" class="end-list"></ol>
+      <button id="btn-again" class="big-btn" type="button">Forge again (Enter)</button>
+    </div>
+  </section>
+
+  <footer class="foot">BLENDSMITH — an original word game. No accounts, no network, just words.</footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
